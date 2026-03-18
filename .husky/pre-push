@@ -1,0 +1,19 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+# Evitar que se suban archivos .env trackeados
+tracked_env=$(git ls-files | grep -E "(^|/)\.env(\.|$)" || true)
+if [ -n "$tracked_env" ]; then
+  echo "❌ Se detectaron archivos .env trackeados en git. Elimínalos del repositorio antes de hacer push."
+  echo "$tracked_env"
+  exit 1
+fi
+
+# Revisión rápida de los últimos commits por patrones de claves
+secret_regex="sk-or-|sk-[a-z0-9]{16,}|xox[baprs]-[a-z0-9-]{10,}|ghp_[a-z0-9]{20,}|api[_-]?key\s*[:=]\s*['\"]?[a-z0-9_-]{16,}|secret\s*[:=]\s*['\"]?[a-z0-9_-]{16,}|token\s*[:=]\s*['\"]?[a-z0-9_-]{16,}"
+if git log -p -5 | grep -E -i "$secret_regex" >/dev/null 2>&1; then
+  echo "❌ Se detectaron patrones de posibles secretos en los últimos commits. Revisa el historial antes de hacer push."
+  exit 1
+fi
+
+exit 0

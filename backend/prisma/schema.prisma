@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Plan {
+  id              String   @id @default(cuid())
+  weight          Float
+  height          Float
+  age             Int
+  goal            String
+  level           String
+  planName        String
+  summary         String
+  recommendations Json
+  weeklyRoutine   Json
+  diet            Json
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model ChatMessage {
+  id        String   @id @default(cuid())
+  role      String
+  content   String
+  createdAt DateTime @default(now())
+}
+
+model UserProfile {
+  id           String   @id @default(cuid())
+  name         String
+  objective    String
+  level        String
+  weight       Float
+  height       Float
+  age          Int
+  trainingDays String
+  preference   String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
