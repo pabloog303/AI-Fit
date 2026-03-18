@@ -18,6 +18,10 @@ dist-ssr
 backend/.env
 backend/.env.*
 
+# Local databases
+*.db
+backend/prisma/prisma/dev.db
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
